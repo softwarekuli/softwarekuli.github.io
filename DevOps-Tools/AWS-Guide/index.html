@@ -15,6 +15,10 @@
         <link rel="canonical" href="https://softwarekuli.github.io/DevOps-Tools/AWS-Guide/">
       
       
+        <link rel="prev" href="../../devops-guides/">
+      
+      
+        <link rel="next" href="../Azure-Cloud-Guide/">
       
       
         
@@ -25,7 +29,7 @@
     
     
       
-        <title>AWS (Amazon Web Services) - Ramaprasad Guduru</title>
+        <title>AWS Zero to Production - Ramaprasad Guduru</title>
       
     
     
@@ -112,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              AWS (Amazon Web Services)
+              AWS Zero to Production
             
           </span>
         </div>
@@ -307,6 +311,30 @@
 
       </a>
     </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Cloud Learning
+
+        </a>
+      </li>
+    
   
 
       
@@ -808,6 +836,504 @@
       
   
   
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Learning
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cloud Learning
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS Zero to Production
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS Zero to Production
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#core-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Services
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Core Services">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compute
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#networking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Networking
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ec2-instance-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EC2 Instance Types
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#launch-ec2-instance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Launch EC2 Instance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Launch EC2 Instance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#using-aws-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using AWS CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-terraform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using Terraform
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ec2-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EC2 Management
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s3-bucket-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S3 Bucket Operations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s3-bucket-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S3 Bucket Policy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rds-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RDS Database
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rds-parameter-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RDS Parameter Group
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iam-users-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IAM Users &amp; Permissions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#security-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security Groups
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cloudformation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CloudFormation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#load-balancer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Load Balancer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#auto-scaling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Auto Scaling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cloudwatch-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CloudWatch Monitoring
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Best Practices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Azure-Cloud-Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Cloud Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/cloud-networking-basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Networking Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Azure-DevOps-Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure DevOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
   
   
     <li class="md-nav__item">
@@ -857,10 +1383,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
             
   
   
@@ -878,8 +1404,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -978,10 +1504,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
             
   
   
@@ -999,8 +1525,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1692,13 +2218,13 @@ aws<span class="w"> </span>s3<span class="w"> </span>rb<span class="w"> </span>s
 </code></pre></div>
 <hr />
 <h2 id="rds-database">RDS Database<a class="headerlink" href="#rds-database" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span class="c1"># Create RDS instance</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># Create RDS instance; use an environment variable instead of a hardcoded password</span>
 aws<span class="w"> </span>rds<span class="w"> </span>create-db-instance<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--db-instance-identifier<span class="w"> </span>mydb<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--db-instance-class<span class="w"> </span>db.t3.micro<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--engine<span class="w"> </span>mysql<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--master-username<span class="w"> </span>admin<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--master-user-password<span class="w"> </span>password123<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--master-user-password<span class="w"> </span><span class="s2">"</span><span class="nv">$DB_MASTER_PASSWORD</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--allocated-storage<span class="w"> </span><span class="m">20</span>
 
 <span class="c1"># Describe instances</span>
@@ -1987,6 +2513,427 @@ aws<span class="w"> </span>cloudwatch<span class="w"> </span>put-metric-alarm<sp
 <li><a href="https://aws.amazon.com/free/">AWS Free Tier</a></li>
 <li><a href="https://aws.amazon.com/certification/">AWS Certification Paths</a></li>
 </ul>
+<hr />
+<h1 id="aws-zero-to-production-learning-path">AWS Zero-to-Production Learning Path<a class="headerlink" href="#aws-zero-to-production-learning-path" title="Permanent link">&para;</a></h1>
+<h2 id="aws-account-and-governance">AWS Account and Governance<a class="headerlink" href="#aws-account-and-governance" title="Permanent link">&para;</a></h2>
+<p>Before creating workloads:</p>
+<ol>
+<li>Enable MFA for the root account.</li>
+<li>Do not use the root account for daily work.</li>
+<li>Create an administrator role or IAM identity for operations.</li>
+<li>Enable AWS Organizations and separate accounts for development and production.</li>
+<li>Configure AWS Budgets and cost anomaly alerts.</li>
+<li>Enable CloudTrail in every region.</li>
+<li>Enable AWS Config to track configuration changes.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>AWS service</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Organizations</td>
+<td>Multi-account structure</td>
+</tr>
+<tr>
+<td>IAM</td>
+<td>Users, roles, policies, federation</td>
+</tr>
+<tr>
+<td>IAM Identity Center</td>
+<td>Workforce SSO and permission sets</td>
+</tr>
+<tr>
+<td>CloudTrail</td>
+<td>API and management audit history</td>
+</tr>
+<tr>
+<td>Config</td>
+<td>Resource inventory and compliance rules</td>
+</tr>
+<tr>
+<td>Control Tower</td>
+<td>Governed multi-account landing zone</td>
+</tr>
+<tr>
+<td>Budgets</td>
+<td>Cost and usage limits</td>
+</tr>
+</tbody>
+</table>
+<h2 id="core-compute-services">Core Compute Services<a class="headerlink" href="#core-compute-services" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Model</th>
+<th>When to use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EC2</td>
+<td>Virtual machines</td>
+<td>Full OS control</td>
+</tr>
+<tr>
+<td>Lambda</td>
+<td>Serverless functions</td>
+<td>Event-driven short tasks</td>
+</tr>
+<tr>
+<td>ECS with EC2</td>
+<td>Containers on customer-managed capacity</td>
+<td>Container workloads needing EC2 control</td>
+</tr>
+<tr>
+<td>ECS on Fargate</td>
+<td>Serverless containers</td>
+<td>Containers without node management</td>
+</tr>
+<tr>
+<td>EKS</td>
+<td>Managed Kubernetes</td>
+<td>Kubernetes platform requirements</td>
+</tr>
+<tr>
+<td>Elastic Beanstalk</td>
+<td>Managed application platform</td>
+<td>Fast web-app deployment</td>
+</tr>
+<tr>
+<td>Lightsail</td>
+<td>Simple virtual servers</td>
+<td>Small or beginner workloads</td>
+</tr>
+</tbody>
+</table>
+<h2 id="storage-and-database-decision-guide">Storage and Database Decision Guide<a class="headerlink" href="#storage-and-database-decision-guide" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Start with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Static files and backups</td>
+<td>S3</td>
+</tr>
+<tr>
+<td>EC2 operating system or database disk</td>
+<td>EBS</td>
+</tr>
+<tr>
+<td>Shared Linux file system</td>
+<td>EFS</td>
+</tr>
+<tr>
+<td>Shared Windows file system</td>
+<td>FSx for Windows File Server</td>
+</tr>
+<tr>
+<td>Long-term archive</td>
+<td>S3 Glacier storage classes</td>
+</tr>
+<tr>
+<td>Managed relational SQL database</td>
+<td>RDS</td>
+</tr>
+<tr>
+<td>PostgreSQL-compatible high availability</td>
+<td>RDS or Aurora</td>
+</tr>
+<tr>
+<td>Serverless key/value database</td>
+<td>DynamoDB</td>
+</tr>
+<tr>
+<td>Cache</td>
+<td>ElastiCache</td>
+</tr>
+<tr>
+<td>Data warehouse</td>
+<td>Redshift</td>
+</tr>
+<tr>
+<td>Database migration</td>
+<td>Database Migration Service</td>
+</tr>
+</tbody>
+</table>
+<h2 id="networking-architecture">Networking Architecture<a class="headerlink" href="#networking-architecture" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>Internet
+   |
+Internet Gateway
+   |
+Public Subnet with Application Load Balancer
+   |
+Private Application Subnet
+   |
+Private Database Subnet
+</code></pre></div>
+<p>Use route tables to control traffic, security groups for instance-level stateful rules, and network ACLs for optional subnet-level stateless controls.</p>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VPC</td>
+<td>Private virtual network</td>
+</tr>
+<tr>
+<td>Subnet</td>
+<td>Segment inside a VPC</td>
+</tr>
+<tr>
+<td>Internet Gateway</td>
+<td>Public internet route</td>
+</tr>
+<tr>
+<td>NAT Gateway</td>
+<td>Private resource outbound internet access</td>
+</tr>
+<tr>
+<td>Route 53</td>
+<td>DNS and health-based routing</td>
+</tr>
+<tr>
+<td>Application Load Balancer</td>
+<td>HTTP/HTTPS routing and TLS</td>
+</tr>
+<tr>
+<td>Network Load Balancer</td>
+<td>High-performance TCP/UDP/TLS traffic</td>
+</tr>
+<tr>
+<td>Global Accelerator</td>
+<td>Global performance and failover routing</td>
+</tr>
+<tr>
+<td>CloudFront</td>
+<td>Global content delivery and caching</td>
+</tr>
+<tr>
+<td>API Gateway</td>
+<td>Managed API endpoint</td>
+</tr>
+<tr>
+<td>PrivateLink</td>
+<td>Private access to AWS services</td>
+</tr>
+<tr>
+<td>Transit Gateway</td>
+<td>Centralized network routing hub</td>
+</tr>
+<tr>
+<td>Direct Connect</td>
+<td>Dedicated hybrid connection</td>
+</tr>
+<tr>
+<td>VPN</td>
+<td>Encrypted hybrid connectivity</td>
+</tr>
+</tbody>
+</table>
+<h2 id="security-services">Security Services<a class="headerlink" href="#security-services" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IAM</td>
+<td>Identity and authorization</td>
+</tr>
+<tr>
+<td>KMS</td>
+<td>Encryption keys</td>
+</tr>
+<tr>
+<td>Secrets Manager</td>
+<td>Secret storage and rotation</td>
+</tr>
+<tr>
+<td>Systems Manager Parameter Store</td>
+<td>Configuration and secure parameters</td>
+</tr>
+<tr>
+<td>WAF</td>
+<td>Web application filtering</td>
+</tr>
+<tr>
+<td>Shield</td>
+<td>DDoS protection</td>
+</tr>
+<tr>
+<td>GuardDuty</td>
+<td>Threat detection</td>
+</tr>
+<tr>
+<td>Inspector</td>
+<td>Vulnerability assessment</td>
+</tr>
+<tr>
+<td>Security Hub</td>
+<td>Central security findings</td>
+</tr>
+<tr>
+<td>Macie</td>
+<td>Sensitive data discovery in S3</td>
+</tr>
+<tr>
+<td>CloudHSM</td>
+<td>Dedicated hardware security module</td>
+</tr>
+</tbody>
+</table>
+<h2 id="serverless-architecture">Serverless Architecture<a class="headerlink" href="#serverless-architecture" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>Client
+  -&gt; API Gateway
+  -&gt; Lambda
+  -&gt; DynamoDB or RDS Proxy
+  -&gt; S3, SNS, SQS, or EventBridge
+</code></pre></div>
+<p>Choose SQS for reliable queued work, SNS for fan-out notifications, EventBridge for event routing, and Step Functions for coordinated workflows.</p>
+<h2 id="container-architecture">Container Architecture<a class="headerlink" href="#container-architecture" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>Developer
+  -&gt; GitHub or CodePipeline
+  -&gt; Build image
+  -&gt; Amazon ECR
+  -&gt; ECS or EKS
+  -&gt; Application Load Balancer
+</code></pre></div>
+<p>Before production:</p>
+<ul>
+<li>Scan images for vulnerabilities.</li>
+<li>Use immutable tags and commit SHA references.</li>
+<li>Set CPU and memory limits.</li>
+<li>Use read-only containers where possible.</li>
+<li>Store secrets outside the image.</li>
+<li>Add health checks and graceful shutdown.</li>
+<li>Define autoscaling and disruption limits.</li>
+</ul>
+<h2 id="observability">Observability<a class="headerlink" href="#observability" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Collects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CloudWatch Metrics</td>
+<td>Resource and application metrics</td>
+</tr>
+<tr>
+<td>CloudWatch Logs</td>
+<td>Application and service logs</td>
+</tr>
+<tr>
+<td>CloudWatch Alarms</td>
+<td>Threshold-based alerts</td>
+</tr>
+<tr>
+<td>CloudWatch Dashboards</td>
+<td>Operational views</td>
+</tr>
+<tr>
+<td>X-Ray</td>
+<td>Distributed request tracing</td>
+</tr>
+<tr>
+<td>CloudTrail</td>
+<td>Management and audit events</td>
+</tr>
+<tr>
+<td>OpenSearch Service</td>
+<td>Search and log analytics</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reliability-and-disaster-recovery">Reliability and Disaster Recovery<a class="headerlink" href="#reliability-and-disaster-recovery" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Description</th>
+<th>Typical recovery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backup and restore</td>
+<td>Save state and recreate later</td>
+<td>Highest RTO/RPO</td>
+</tr>
+<tr>
+<td>Pilot light</td>
+<td>Minimal core components remain active</td>
+<td>Medium RTO</td>
+</tr>
+<tr>
+<td>Warm standby</td>
+<td>Reduced-copy environment stays active</td>
+<td>Low-medium RTO</td>
+</tr>
+<tr>
+<td>Multi-site active/active</td>
+<td>Serve traffic from multiple regions</td>
+<td>Lowest RTO</td>
+</tr>
+</tbody>
+</table>
+<p>Define RPO and RTO before choosing a pattern.</p>
+<h2 id="cost-management">Cost Management<a class="headerlink" href="#cost-management" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Use Cost Explorer and AWS Budgets.</li>
+<li>Remove unattached EBS volumes and unused Elastic IPs.</li>
+<li>Enable S3 lifecycle policies and object storage classes.</li>
+<li>Right-size EC2 and RDS instances.</li>
+<li>Use Savings Plans or Reserved Instances only after stable usage is understood.</li>
+<li>Add owner, environment, project, and expiry tags.</li>
+<li>Stop non-production resources outside working hours.</li>
+</ul>
+<h2 id="production-readiness-checklist">Production Readiness Checklist<a class="headerlink" href="#production-readiness-checklist" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Root account MFA and organization structure configured</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> IAM roles replace long-lived access keys</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Workloads run in private subnets where possible</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Security groups allow only required ports and sources</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Data is encrypted and backups are tested</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> CloudTrail and service logs are retained</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Alarms cover latency, errors, saturation, and cost</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Infrastructure is deployed with IaC</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> CI/CD uses separate identities for each environment</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Rollback and disaster recovery are documented and tested</li>
+</ul>
+<h2 id="beginner-to-expert-aws-project-sequence">Beginner-to-Expert AWS Project Sequence<a class="headerlink" href="#beginner-to-expert-aws-project-sequence" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Configure AWS CLI and IAM Identity Center.</li>
+<li>Create and document a VPC with public/private subnets.</li>
+<li>Launch EC2 and restrict access with a security group.</li>
+<li>Deploy a static S3 website behind CloudFront.</li>
+<li>Create an RDS database in a private subnet.</li>
+<li>Add an Application Load Balancer and target instances.</li>
+<li>Configure CloudWatch alarms and logs.</li>
+<li>Rebuild everything with Terraform.</li>
+<li>Add a CI/CD pipeline and immutable artifacts.</li>
+<li>Add multi-AZ failover and a tested backup procedure.</li>
+</ol>
+<p>Continue with <a href="../../learning/cloud-networking-basics/">AWS networking</a>, <a href="../../learning/hands-on-labs/">hands-on labs</a>, and <a href="../../cloud-playbooks/">cloud playbooks</a>.</p>
 
 
 

@@ -1,0 +1,2412 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Lead DevOps Engineer specializing in cloud infrastructure, CI/CD pipelines, and automation">
+      
+      
+        <meta name="author" content="Ramaprasad Guduru">
+      
+      
+        <link rel="canonical" href="https://softwarekuli.github.io/learning/cloud-networking-basics/">
+      
+      
+        <link rel="prev" href="../../DevOps-Tools/Azure-Cloud-Guide/">
+      
+      
+        <link rel="next" href="../../DevOps-Tools/Azure-DevOps-Guide/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cloud Networking Fundamentals - Ramaprasad Guduru</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/portfolio.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cloud-networking-fundamentals" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Ramaprasad Guduru" class="md-header__button md-logo" aria-label="Ramaprasad Guduru" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 19.2c-2.5 0-4.71-1.28-6-3.2.03-2 4-3.1 6-3.1s5.97 1.1 6 3.1a7.23 7.23 0 0 1-6 3.2M12 5a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3m0-3A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10c0-5.53-4.5-10-10-10"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ramaprasad Guduru
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cloud Networking Fundamentals
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../about-me/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  About Me
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../getting-started/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Learning
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../devops/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  DevOps Hub
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../devops-guides/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  DevOps Guides
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../DevOps-Tools/AWS-Guide/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Cloud Learning
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cloud-playbooks/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cloud Playbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../projects/devops/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../technical-skills/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Skills & Career
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../Profile/profile/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contact
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Ramaprasad Guduru" class="md-nav__button md-logo" aria-label="Ramaprasad Guduru" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 19.2c-2.5 0-4.71-1.28-6-3.2.03-2 4-3.1 6-3.1s5.97 1.1 6 3.1a7.23 7.23 0 0 1-6 3.2M12 5a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3m0-3A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10c0-5.53-4.5-10-10-10"/></svg>
+
+    </a>
+    Ramaprasad Guduru
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about-me/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About Me
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Learning
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learning-hub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning Hub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../career-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Career Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ & Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mentoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mentoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hands-on-labs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hands-on Labs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DevOps Hub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devops-guides/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DevOps Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Learning
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cloud Learning
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DevOps-Tools/AWS-Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS Zero to Production
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DevOps-Tools/Azure-Cloud-Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Cloud Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Networking Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Networking Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-networking-from-zero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Networking from Zero
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-ip-addresses-and-cidr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. IP Addresses and CIDR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-public-and-private-subnets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Public and Private Subnets
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Public and Private Subnets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aws-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AWS pattern
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#azure-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure pattern
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Routing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. DNS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-load-balancing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Load Balancing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-firewalls-and-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Firewalls and Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Firewalls and Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#security-group-vs-network-acl-in-aws" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security Group vs Network ACL in AWS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#azure-network-security-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure Network Security Groups
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Best practices
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-connectivity-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Connectivity Options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-nat-and-internet-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. NAT and Internet Access
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-high-availability-networking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. High Availability Networking
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-troubleshooting-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Troubleshooting Method
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Troubleshooting Method">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#useful-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Useful commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-aws-vs-azure-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. AWS vs Azure Mapping
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practice-progression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practice Progression
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DevOps-Tools/Azure-DevOps-Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure DevOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cloud-playbooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Playbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projects
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/devops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DevOps Projects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/ml-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ML & Data Projects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skills & Career
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Skills & Career
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../technical-skills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical Skills
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../job-roles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job Roles & Career
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Profile/profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contact
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-networking-from-zero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Networking from Zero
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-ip-addresses-and-cidr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. IP Addresses and CIDR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-public-and-private-subnets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Public and Private Subnets
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Public and Private Subnets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aws-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AWS pattern
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#azure-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure pattern
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Routing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. DNS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-load-balancing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Load Balancing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-firewalls-and-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Firewalls and Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Firewalls and Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#security-group-vs-network-acl-in-aws" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security Group vs Network ACL in AWS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#azure-network-security-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure Network Security Groups
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Best practices
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-connectivity-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Connectivity Options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-nat-and-internet-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. NAT and Internet Access
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-high-availability-networking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. High Availability Networking
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-troubleshooting-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Troubleshooting Method
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Troubleshooting Method">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#useful-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Useful commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-aws-vs-azure-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. AWS vs Azure Mapping
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practice-progression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practice Progression
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cloud-networking-fundamentals">Cloud Networking Fundamentals<a class="headerlink" href="#cloud-networking-fundamentals" title="Permanent link">&para;</a></h1>
+<p>A practical networking guide for AWS, Azure, and multi-cloud engineers. Learn from fundamentals to private connectivity, load balancing, DNS, security, and troubleshooting.</p>
+<div class="admonition tip">
+<p class="admonition-title">Recommended practice</p>
+<p>Recreate every concept in a sandbox account. Use the smallest virtual machines, destroy resources after practice, and never expose administrative ports such as SSH or RDP to the public internet.</p>
+</div>
+<h2 id="1-networking-from-zero">1. Networking from Zero<a class="headerlink" href="#1-networking-from-zero" title="Permanent link">&para;</a></h2>
+<p>Every cloud network depends on these concepts:</p>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Purpose</th>
+<th>AWS</th>
+<th>Azure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network</td>
+<td>Isolated IP address space</td>
+<td>VPC</td>
+<td>Virtual Network (VNet)</td>
+</tr>
+<tr>
+<td>Subnet</td>
+<td>Smaller segment inside the network</td>
+<td>Subnet</td>
+<td>Subnet</td>
+</tr>
+<tr>
+<td>Public route</td>
+<td>Traffic route to an internet gateway</td>
+<td>Route table + Internet Gateway</td>
+<td>Route table + Internet</td>
+</tr>
+<tr>
+<td>Private route</td>
+<td>Traffic kept inside controlled routes</td>
+<td>Route table + NAT Gateway</td>
+<td>Route table + NAT Gateway</td>
+</tr>
+<tr>
+<td>Host firewall</td>
+<td>Resource-level traffic control</td>
+<td>Security Group</td>
+<td>Network Security Group</td>
+</tr>
+<tr>
+<td>Subnet firewall</td>
+<td>Applies rules to all subnet resources</td>
+<td>Network ACL</td>
+<td>NSG on subnet</td>
+</tr>
+<tr>
+<td>DNS</td>
+<td>Resolves names to addresses</td>
+<td>Route 53</td>
+<td>Azure DNS</td>
+</tr>
+<tr>
+<td>Public address</td>
+<td>Internet-facing address</td>
+<td>Elastic IP</td>
+<td>Public IP</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-ip-addresses-and-cidr">2. IP Addresses and CIDR<a class="headerlink" href="#2-ip-addresses-and-cidr" title="Permanent link">&para;</a></h2>
+<p>A CIDR block expresses a range of IP addresses:</p>
+<table>
+<thead>
+<tr>
+<th>CIDR</th>
+<th style="text-align: right;">Addresses</th>
+<th>Common use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/32</code></td>
+<td style="text-align: right;">1</td>
+<td>One host</td>
+</tr>
+<tr>
+<td><code>/28</code></td>
+<td style="text-align: right;">16</td>
+<td>Tiny subnet</td>
+</tr>
+<tr>
+<td><code>/24</code></td>
+<td style="text-align: right;">256</td>
+<td>Small workload subnet</td>
+</tr>
+<tr>
+<td><code>/20</code></td>
+<td style="text-align: right;">4096</td>
+<td>Medium subnet</td>
+</tr>
+<tr>
+<td><code>/16</code></td>
+<td style="text-align: right;">65,536</td>
+<td>Large virtual network</td>
+</tr>
+</tbody>
+</table>
+<p>Example private ranges:</p>
+<div class="highlight"><pre><span></span><code>10.0.0.0/16
+172.16.0.0/12
+192.168.0.0/16
+</code></pre></div>
+<p>Plan address ranges before deployment. Avoid overlapping CIDRs when networks later require peering or VPN connectivity.</p>
+<h2 id="3-public-and-private-subnets">3. Public and Private Subnets<a class="headerlink" href="#3-public-and-private-subnets" title="Permanent link">&para;</a></h2>
+<p>A typical three-tier network:</p>
+<div class="highlight"><pre><span></span><code>Internet
+   |
+Public Load Balancer
+   |
+Public Subnet: NAT Gateway, load balancer
+   |
+Private Subnet: application servers
+   |
+Isolated Subnet: databases and internal services
+</code></pre></div>
+<h3 id="aws-pattern">AWS pattern<a class="headerlink" href="#aws-pattern" title="Permanent link">&para;</a></h3>
+<ul>
+<li>VPC CIDR: <code>10.10.0.0/16</code></li>
+<li>Public subnets: <code>10.10.1.0/24</code>, <code>10.10.2.0/24</code></li>
+<li>Private application subnets: <code>10.10.11.0/24</code>, <code>10.10.12.0/24</code></li>
+<li>Database subnets: <code>10.10.21.0/24</code>, <code>10.10.22.0/24</code></li>
+<li>NAT Gateway in a public subnet for controlled outbound access</li>
+</ul>
+<h3 id="azure-pattern">Azure pattern<a class="headerlink" href="#azure-pattern" title="Permanent link">&para;</a></h3>
+<ul>
+<li>VNet CIDR: <code>10.20.0.0/16</code></li>
+<li>Application subnet: <code>10.20.1.0/24</code></li>
+<li>Private endpoint subnet: <code>10.20.2.0/24</code></li>
+<li>Database subnet: <code>10.20.3.0/24</code></li>
+<li>Azure Bastion in a dedicated subnet for secure VM access</li>
+</ul>
+<h2 id="4-routing">4. Routing<a class="headerlink" href="#4-routing" title="Permanent link">&para;</a></h2>
+<p>A route table decides where traffic is sent:</p>
+<table>
+<thead>
+<tr>
+<th>Destination</th>
+<th>Next hop</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0.0.0.0/0</code></td>
+<td>Internet Gateway</td>
+<td>Public inbound and outbound</td>
+</tr>
+<tr>
+<td><code>0.0.0.0/0</code></td>
+<td>NAT Gateway</td>
+<td>Private servers downloading updates</td>
+</tr>
+<tr>
+<td><code>10.20.0.0/16</code></td>
+<td>VPC/VNet peering</td>
+<td>Cross-network traffic</td>
+</tr>
+<tr>
+<td><code>10.30.0.0/16</code></td>
+<td>VPN or ExpressRoute</td>
+<td>On-premises and cloud network</td>
+</tr>
+</tbody>
+</table>
+<p>The longest matching route usually wins. Security rules may still block traffic after routing has selected a path.</p>
+<h2 id="5-dns">5. DNS<a class="headerlink" href="#5-dns" title="Permanent link">&para;</a></h2>
+<p>DNS converts names into addresses. Understand these records:</p>
+<table>
+<thead>
+<tr>
+<th>Record</th>
+<th>Example</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A</code></td>
+<td><code>app.example.com</code> → IPv4</td>
+<td>IPv4 address</td>
+</tr>
+<tr>
+<td><code>AAAA</code></td>
+<td><code>app.example.com</code> → IPv6</td>
+<td>IPv6 address</td>
+</tr>
+<tr>
+<td><code>CNAME</code></td>
+<td><code>shop.example.com</code> → load-balancer DNS</td>
+<td>Alias to another name</td>
+</tr>
+<tr>
+<td><code>MX</code></td>
+<td>Mail server</td>
+<td>Email routing</td>
+</tr>
+<tr>
+<td><code>TXT</code></td>
+<td>Verification string</td>
+<td>Domain verification or security</td>
+</tr>
+<tr>
+<td><code>NS</code></td>
+<td>Name servers</td>
+<td>Delegates DNS authority</td>
+</tr>
+</tbody>
+</table>
+<p>Design applications to use DNS names rather than hardcoded public IP addresses. Use private DNS for internal services.</p>
+<h2 id="6-load-balancing">6. Load Balancing<a class="headerlink" href="#6-load-balancing" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>AWS</th>
+<th>Azure</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DNS-based</td>
+<td>Route 53</td>
+<td>Traffic Manager</td>
+<td>Global routing and failover</td>
+</tr>
+<tr>
+<td>Application / HTTP</td>
+<td>Application Load Balancer</td>
+<td>Application Gateway</td>
+<td>Host/path routing, TLS, WAF</td>
+</tr>
+<tr>
+<td>Network / TCP</td>
+<td>Network Load Balancer</td>
+<td>Azure Load Balancer</td>
+<td>Fast TCP/UDP forwarding</td>
+</tr>
+<tr>
+<td>CDN</td>
+<td>CloudFront</td>
+<td>Azure Front Door or CDN</td>
+<td>Global caching and delivery</td>
+</tr>
+</tbody>
+</table>
+<p>A load balancer is one component of availability. Backend capacity, health checks, regional failover, and database design also determine resilience.</p>
+<h2 id="7-firewalls-and-security">7. Firewalls and Security<a class="headerlink" href="#7-firewalls-and-security" title="Permanent link">&para;</a></h2>
+<h3 id="security-group-vs-network-acl-in-aws">Security Group vs Network ACL in AWS<a class="headerlink" href="#security-group-vs-network-acl-in-aws" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>AWS Security Group</th>
+<th>AWS Network ACL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attached to instances or interfaces</td>
+<td>Attached to subnets</td>
+</tr>
+<tr>
+<td>Stateful</td>
+<td>Stateless</td>
+</tr>
+<tr>
+<td>Only allow rules</td>
+<td>Allow and deny rules</td>
+</tr>
+<tr>
+<td>Return traffic is allowed automatically</td>
+<td>Return traffic needs explicit rules</td>
+</tr>
+</tbody>
+</table>
+<h3 id="azure-network-security-groups">Azure Network Security Groups<a class="headerlink" href="#azure-network-security-groups" title="Permanent link">&para;</a></h3>
+<p>Azure NSGs contain allow or deny rules with priorities. Apply NSGs to a subnet or network interface. Verify effective security rules when troubleshooting.</p>
+<h3 id="best-practices">Best practices<a class="headerlink" href="#best-practices" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Default deny administrative access.</li>
+<li>Allow only required ports and source ranges.</li>
+<li>Use private subnets for data stores and backend services.</li>
+<li>Use a VPN, Azure Bastion, AWS Systems Manager Session Manager, or a tightly controlled jump host instead of public SSH/RDP.</li>
+<li>Encrypt service traffic with TLS.</li>
+<li>Log denied traffic and security rule changes.</li>
+</ul>
+<h2 id="8-connectivity-options">8. Connectivity Options<a class="headerlink" href="#8-connectivity-options" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>AWS</th>
+<th>Azure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Private connection between networks</td>
+<td>VPC Peering or Transit Gateway</td>
+<td>VNet Peering or Virtual WAN</td>
+</tr>
+<tr>
+<td>Cross-region/private WAN</td>
+<td>Transit Gateway</td>
+<td>Virtual WAN or ExpressRoute</td>
+</tr>
+<tr>
+<td>Hybrid VPN</td>
+<td>Site-to-Site VPN</td>
+<td>VPN Gateway</td>
+</tr>
+<tr>
+<td>Dedicated private circuit</td>
+<td>Direct Connect</td>
+<td>ExpressRoute</td>
+</tr>
+<tr>
+<td>Private access to service</td>
+<td>PrivateLink or VPC endpoint</td>
+<td>Private Link or Private Endpoint</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-nat-and-internet-access">9. NAT and Internet Access<a class="headerlink" href="#9-nat-and-internet-access" title="Permanent link">&para;</a></h2>
+<p>A NAT gateway allows private resources to initiate outbound internet connections without receiving direct public inbound access.</p>
+<p>Use NAT for:</p>
+<ul>
+<li>Operating-system package downloads</li>
+<li>Approved API calls</li>
+<li>Container image downloads</li>
+</ul>
+<p>Prefer private endpoints or service endpoints when the destination is a cloud service. This reduces internet traversal and public exposure.</p>
+<h2 id="10-high-availability-networking">10. High Availability Networking<a class="headerlink" href="#10-high-availability-networking" title="Permanent link">&para;</a></h2>
+<p>Use at least two availability zones or regions for critical workloads:</p>
+<div class="highlight"><pre><span></span><code>Region
+├── Availability Zone A
+│   ├── Public subnet
+│   ├── Private application subnet
+│   └── Data replica
+└── Availability Zone B
+    ├── Public subnet
+    ├── Private application subnet
+    └── Data replica
+</code></pre></div>
+<ul>
+<li>Put independent public subnets in multiple zones.</li>
+<li>Use multiple load balancer targets.</li>
+<li>Define health checks.</li>
+<li>Test zone failure.</li>
+<li>Replicate stateful data between zones or regions.</li>
+</ul>
+<h2 id="11-troubleshooting-method">11. Troubleshooting Method<a class="headerlink" href="#11-troubleshooting-method" title="Permanent link">&para;</a></h2>
+<p>Use the same sequence across cloud platforms:</p>
+<ol>
+<li><strong>Name resolution:</strong> Can the client resolve the correct DNS name?</li>
+<li><strong>Local route:</strong> Does the client have a route to the destination network?</li>
+<li><strong>Source firewall:</strong> Does a security group or NSG allow outbound traffic?</li>
+<li><strong>Destination firewall:</strong> Does the destination allow the source and port?</li>
+<li><strong>Listening service:</strong> Is the application listening on the correct interface and port?</li>
+<li><strong>Load balancer:</strong> Is the target healthy and in the correct subnet?</li>
+<li><strong>TLS:</strong> Is the certificate valid and name correct?</li>
+<li><strong>Logs:</strong> Review flow logs, load balancer logs, application logs, and DNS logs.</li>
+</ol>
+<h3 id="useful-commands">Useful commands<a class="headerlink" href="#useful-commands" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>app.example.com
+nslookup<span class="w"> </span>app.example.com
+traceroute<span class="w"> </span>app.example.com
+curl<span class="w"> </span>-v<span class="w"> </span>https://app.example.com/health
+ss<span class="w"> </span>-tlnp
+</code></pre></div>
+<h2 id="12-aws-vs-azure-mapping">12. AWS vs Azure Mapping<a class="headerlink" href="#12-aws-vs-azure-mapping" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>AWS</th>
+<th>Azure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create private network</td>
+<td>VPC</td>
+<td>VNet</td>
+</tr>
+<tr>
+<td>Segment network</td>
+<td>Subnet</td>
+<td>Subnet</td>
+</tr>
+<tr>
+<td>Stateful host firewall</td>
+<td>Security Group</td>
+<td>NSG</td>
+</tr>
+<tr>
+<td>Stateless subnet ACL</td>
+<td>Network ACL</td>
+<td>NSG rules</td>
+</tr>
+<tr>
+<td>DNS zone</td>
+<td>Route 53</td>
+<td>Azure DNS</td>
+</tr>
+<tr>
+<td>DNS endpoint routing</td>
+<td>Route 53 routing policies</td>
+<td>Traffic Manager</td>
+</tr>
+<tr>
+<td>Cross-network private link</td>
+<td>VPC Peering / Transit Gateway</td>
+<td>VNet Peering / Virtual WAN</td>
+</tr>
+<tr>
+<td>Dedicated private circuit</td>
+<td>Direct Connect</td>
+<td>ExpressRoute</td>
+</tr>
+<tr>
+<td>Flow logs</td>
+<td>VPC Flow Logs</td>
+<td>NSG Flow Logs / VNet Flow Logs</td>
+</tr>
+<tr>
+<td>DDoS protection</td>
+<td>AWS Shield</td>
+<td>Azure DDoS Protection</td>
+</tr>
+</tbody>
+</table>
+<h2 id="practice-progression">Practice Progression<a class="headerlink" href="#practice-progression" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Create a VPC or VNet with public and private subnets.</li>
+<li>Launch one private application server and one public load balancer.</li>
+<li>Restrict database access to the application subnet only.</li>
+<li>Configure DNS and a health endpoint.</li>
+<li>Enable flow logging and generate allowed and denied traffic.</li>
+<li>Rebuild the entire topology with Terraform or IaC.</li>
+<li>Delete the environment and restore it from code.</li>
+</ol>
+<p>Continue with the <a href="../../DevOps-Tools/AWS-Guide/">AWS guide</a>, <a href="../../DevOps-Tools/Azure-Cloud-Guide/">Azure guide</a>, and <a href="../../cloud-playbooks/">cloud playbooks</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/softwarekuli" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.linkedin.com/in/ramaprasad-guduru-29a748200/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:gudururamprasad@gmail.com" target="_blank" rel="noopener" title="" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l208 156a48 48 0 0 0 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 196v188c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V196L313.6 344.8c-34.1 25.6-81.1 25.6-115.2 0z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.top", "navigation.tracking", "navigation.sections", "navigation.indexes", "toc.follow", "content.code.annotate", "content.tooltips", "search.highlight", "search.suggest", "search.share", "content.tabs.link", "content.code.copy", "content.action.edit", "content.footnote.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
