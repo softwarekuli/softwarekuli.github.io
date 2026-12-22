@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://softwarekuli.github.io/learning/cloud-networking-basics/">
       
       
-        <link rel="prev" href="../../DevOps-Tools/Azure-Cloud-Guide/">
+        <link rel="prev" href="../../DevOps-Tools/GCP-Cloud-Guide/">
       
       
         <link rel="next" href="../../DevOps-Tools/Azure-DevOps-Guide/">
@@ -851,6 +851,8 @@
       
         
       
+        
+      
     
     
     
@@ -942,6 +944,34 @@
     
   
     Azure Cloud Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DevOps-Tools/GCP-Cloud-Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Google Cloud Platform
   
 
     
@@ -1077,6 +1107,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#google-cloud-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Google Cloud pattern
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1143,6 +1184,17 @@
     <span class="md-ellipsis">
       
         Azure Network Security Groups
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#google-cloud-firewall-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Google Cloud Firewall Rules
       
     </span>
   </a>
@@ -1227,10 +1279,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#12-aws-vs-azure-mapping" class="md-nav__link">
+  <a href="#12-aws-vs-azure-vs-google-cloud-mapping" class="md-nav__link">
     <span class="md-ellipsis">
       
-        12. AWS vs Azure Mapping
+        12. AWS vs Azure vs Google Cloud Mapping
       
     </span>
   </a>
@@ -1670,6 +1722,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#google-cloud-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Google Cloud pattern
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1736,6 +1799,17 @@
     <span class="md-ellipsis">
       
         Azure Network Security Groups
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#google-cloud-firewall-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Google Cloud Firewall Rules
       
     </span>
   </a>
@@ -1820,10 +1894,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#12-aws-vs-azure-mapping" class="md-nav__link">
+  <a href="#12-aws-vs-azure-vs-google-cloud-mapping" class="md-nav__link">
     <span class="md-ellipsis">
       
-        12. AWS vs Azure Mapping
+        12. AWS vs Azure vs Google Cloud Mapping
       
     </span>
   </a>
@@ -1873,6 +1947,7 @@
 <th>Purpose</th>
 <th>AWS</th>
 <th>Azure</th>
+<th>Google Cloud</th>
 </tr>
 </thead>
 <tbody>
@@ -1881,48 +1956,56 @@
 <td>Isolated IP address space</td>
 <td>VPC</td>
 <td>Virtual Network (VNet)</td>
+<td>VPC Network</td>
 </tr>
 <tr>
 <td>Subnet</td>
 <td>Smaller segment inside the network</td>
 <td>Subnet</td>
 <td>Subnet</td>
+<td>Regional Subnet</td>
 </tr>
 <tr>
 <td>Public route</td>
 <td>Traffic route to an internet gateway</td>
 <td>Route table + Internet Gateway</td>
 <td>Route table + Internet</td>
+<td>Default or custom route + external IP</td>
 </tr>
 <tr>
 <td>Private route</td>
 <td>Traffic kept inside controlled routes</td>
 <td>Route table + NAT Gateway</td>
 <td>Route table + NAT Gateway</td>
+<td>Cloud Router + Cloud NAT</td>
 </tr>
 <tr>
 <td>Host firewall</td>
 <td>Resource-level traffic control</td>
 <td>Security Group</td>
 <td>Network Security Group</td>
+<td>VPC Firewall Rule</td>
 </tr>
 <tr>
 <td>Subnet firewall</td>
 <td>Applies rules to all subnet resources</td>
 <td>Network ACL</td>
 <td>NSG on subnet</td>
+<td>VPC Firewall with subnet or tag targeting</td>
 </tr>
 <tr>
 <td>DNS</td>
 <td>Resolves names to addresses</td>
 <td>Route 53</td>
 <td>Azure DNS</td>
+<td>Cloud DNS</td>
 </tr>
 <tr>
 <td>Public address</td>
 <td>Internet-facing address</td>
 <td>Elastic IP</td>
 <td>Public IP</td>
+<td>External IP</td>
 </tr>
 </tbody>
 </table>
@@ -1997,6 +2080,14 @@ Isolated Subnet: databases and internal services
 <li>Private endpoint subnet: <code>10.20.2.0/24</code></li>
 <li>Database subnet: <code>10.20.3.0/24</code></li>
 <li>Azure Bastion in a dedicated subnet for secure VM access</li>
+</ul>
+<h3 id="google-cloud-pattern">Google Cloud pattern<a class="headerlink" href="#google-cloud-pattern" title="Permanent link">&para;</a></h3>
+<ul>
+<li>VPC Network CIDR: <code>10.30.0.0/16</code></li>
+<li>Public subnets: <code>10.30.1.0/24</code>, <code>10.30.2.0/24</code></li>
+<li>Private application subnets: <code>10.30.11.0/24</code>, <code>10.30.12.0/24</code></li>
+<li>Database subnets: <code>10.30.21.0/24</code>, <code>10.30.22.0/24</code></li>
+<li>Cloud NAT in a public subnet for controlled outbound access</li>
 </ul>
 <h2 id="4-routing">4. Routing<a class="headerlink" href="#4-routing" title="Permanent link">&para;</a></h2>
 <p>A route table decides where traffic is sent:</p>
@@ -2083,6 +2174,7 @@ Isolated Subnet: databases and internal services
 <th>Layer</th>
 <th>AWS</th>
 <th>Azure</th>
+<th>Google Cloud</th>
 <th>Use</th>
 </tr>
 </thead>
@@ -2091,24 +2183,28 @@ Isolated Subnet: databases and internal services
 <td>DNS-based</td>
 <td>Route 53</td>
 <td>Traffic Manager</td>
+<td>Cloud DNS</td>
 <td>Global routing and failover</td>
 </tr>
 <tr>
 <td>Application / HTTP</td>
 <td>Application Load Balancer</td>
 <td>Application Gateway</td>
+<td>Cloud Load Balancing</td>
 <td>Host/path routing, TLS, WAF</td>
 </tr>
 <tr>
 <td>Network / TCP</td>
 <td>Network Load Balancer</td>
 <td>Azure Load Balancer</td>
+<td>Cloud Load Balancing</td>
 <td>Fast TCP/UDP forwarding</td>
 </tr>
 <tr>
 <td>CDN</td>
 <td>CloudFront</td>
 <td>Azure Front Door or CDN</td>
+<td>Cloud CDN</td>
 <td>Global caching and delivery</td>
 </tr>
 </tbody>
@@ -2144,6 +2240,8 @@ Isolated Subnet: databases and internal services
 </table>
 <h3 id="azure-network-security-groups">Azure Network Security Groups<a class="headerlink" href="#azure-network-security-groups" title="Permanent link">&para;</a></h3>
 <p>Azure NSGs contain allow or deny rules with priorities. Apply NSGs to a subnet or network interface. Verify effective security rules when troubleshooting.</p>
+<h3 id="google-cloud-firewall-rules">Google Cloud Firewall Rules<a class="headerlink" href="#google-cloud-firewall-rules" title="Permanent link">&para;</a></h3>
+<p>Google Cloud VPC firewall rules are global and can be applied to all VMs in a network. Use tags or service accounts to target specific instances.</p>
 <h3 id="best-practices">Best practices<a class="headerlink" href="#best-practices" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Default deny administrative access.</li>
@@ -2160,6 +2258,7 @@ Isolated Subnet: databases and internal services
 <th>Requirement</th>
 <th>AWS</th>
 <th>Azure</th>
+<th>Google Cloud</th>
 </tr>
 </thead>
 <tbody>
@@ -2167,26 +2266,31 @@ Isolated Subnet: databases and internal services
 <td>Private connection between networks</td>
 <td>VPC Peering or Transit Gateway</td>
 <td>VNet Peering or Virtual WAN</td>
+<td>VPC Peering or Cloud VPN</td>
 </tr>
 <tr>
 <td>Cross-region/private WAN</td>
 <td>Transit Gateway</td>
 <td>Virtual WAN or ExpressRoute</td>
+<td>Cloud VPN or Interconnect</td>
 </tr>
 <tr>
 <td>Hybrid VPN</td>
 <td>Site-to-Site VPN</td>
 <td>VPN Gateway</td>
+<td>Cloud VPN</td>
 </tr>
 <tr>
 <td>Dedicated private circuit</td>
 <td>Direct Connect</td>
 <td>ExpressRoute</td>
+<td>Dedicated Interconnect or Partner Interconnect</td>
 </tr>
 <tr>
 <td>Private access to service</td>
 <td>PrivateLink or VPC endpoint</td>
 <td>Private Link or Private Endpoint</td>
+<td>Private Service Connect or VPC Service Controls</td>
 </tr>
 </tbody>
 </table>
@@ -2237,13 +2341,14 @@ traceroute<span class="w"> </span>app.example.com
 curl<span class="w"> </span>-v<span class="w"> </span>https://app.example.com/health
 ss<span class="w"> </span>-tlnp
 </code></pre></div>
-<h2 id="12-aws-vs-azure-mapping">12. AWS vs Azure Mapping<a class="headerlink" href="#12-aws-vs-azure-mapping" title="Permanent link">&para;</a></h2>
+<h2 id="12-aws-vs-azure-vs-google-cloud-mapping">12. AWS vs Azure vs Google Cloud Mapping<a class="headerlink" href="#12-aws-vs-azure-vs-google-cloud-mapping" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
 <th>Task</th>
 <th>AWS</th>
 <th>Azure</th>
+<th>Google Cloud</th>
 </tr>
 </thead>
 <tbody>
@@ -2251,51 +2356,73 @@ ss<span class="w"> </span>-tlnp
 <td>Create private network</td>
 <td>VPC</td>
 <td>VNet</td>
+<td>VPC Network</td>
 </tr>
 <tr>
 <td>Segment network</td>
 <td>Subnet</td>
 <td>Subnet</td>
+<td>Regional Subnet</td>
 </tr>
 <tr>
 <td>Stateful host firewall</td>
 <td>Security Group</td>
 <td>NSG</td>
+<td>VPC Firewall Rule</td>
 </tr>
 <tr>
 <td>Stateless subnet ACL</td>
 <td>Network ACL</td>
 <td>NSG rules</td>
+<td>VPC firewall evaluates stateful connections</td>
 </tr>
 <tr>
 <td>DNS zone</td>
 <td>Route 53</td>
 <td>Azure DNS</td>
+<td>Cloud DNS</td>
 </tr>
 <tr>
 <td>DNS endpoint routing</td>
 <td>Route 53 routing policies</td>
 <td>Traffic Manager</td>
+<td>Cloud DNS or External HTTP(S) Load Balancing</td>
 </tr>
 <tr>
 <td>Cross-network private link</td>
 <td>VPC Peering / Transit Gateway</td>
 <td>VNet Peering / Virtual WAN</td>
+<td>VPC Peering / Network Connectivity Center</td>
 </tr>
 <tr>
 <td>Dedicated private circuit</td>
 <td>Direct Connect</td>
 <td>ExpressRoute</td>
+<td>Cloud Interconnect</td>
 </tr>
 <tr>
 <td>Flow logs</td>
 <td>VPC Flow Logs</td>
 <td>NSG Flow Logs / VNet Flow Logs</td>
+<td>VPC Flow Logs</td>
 </tr>
 <tr>
 <td>DDoS protection</td>
 <td>AWS Shield</td>
 <td>Azure DDoS Protection</td>
+<td>Cloud Armor + DDoS protection</td>
+</tr>
+<tr>
+<td>Private load balancing</td>
+<td>Internal NLB or ALB</td>
+<td>Internal Load Balancer or Application Gateway</td>
+<td>Internal TCP/HTTP(S) Load Balancer</td>
+</tr>
+<tr>
+<td>Private service access</td>
+<td>PrivateLink / VPC endpoint</td>
+<td>Private Link / Private Endpoint</td>
+<td>Private Service Connect</td>
 </tr>
 </tbody>
 </table>
