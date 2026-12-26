@@ -276,10 +276,114 @@ body,
 
 .final-cta { margin: 2rem 0 3.5rem; }
 
+.learning-hero {
+  margin: 1.25rem 0 1.5rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--rg-line);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 92% 15%, rgba(245, 158, 11, 0.14), transparent 22%),
+    radial-gradient(circle at 8% 100%, rgba(14, 165, 164, 0.14), transparent 28%),
+    var(--rg-card);
+}
+
+.learning-hero h2 {
+  max-width: 20ch;
+  margin: 0.25rem 0 0.75rem;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+.learning-kicker {
+  margin: 0;
+  color: var(--rg-primary-strong) !important;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.learning-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 590px;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.learning-stats div {
+  display: grid;
+  gap: 0.12rem;
+  padding: 0.75rem;
+  border: 1px solid var(--rg-line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+[data-md-color-scheme="slate"] .learning-stats div {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.learning-stats strong { color: var(--rg-primary-strong); font-size: 1.35rem; }
+.learning-stats span { color: var(--rg-muted); font-size: 0.74rem; }
+
+.cloud-track-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 2.5rem;
+}
+
+.cloud-track {
+  position: relative;
+  display: grid;
+  min-height: 220px;
+  align-content: start;
+  gap: 0.55rem;
+  padding: 1.35rem;
+  border: 1px solid var(--rg-line);
+  border-radius: 18px;
+  background: var(--rg-card);
+  color: var(--rg-ink) !important;
+  text-decoration: none !important;
+  box-shadow: 0 12px 40px rgba(17, 36, 50, 0.05);
+  overflow: hidden;
+  transition: 180ms ease;
+}
+
+.cloud-track::after {
+  content: "";
+  position: absolute;
+  right: -38px;
+  bottom: -55px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  opacity: 0.09;
+  background: currentColor;
+}
+
+.cloud-track:hover {
+  transform: translateY(-5px);
+  border-color: rgba(14, 165, 164, 0.38);
+  box-shadow: 0 18px 44px rgba(17, 36, 50, 0.1);
+}
+
+.cloud-track.aws { color: #a85d00 !important; }
+.cloud-track.azure { color: #1877b8 !important; }
+.cloud-track.gcp { color: #c24f3d !important; }
+.cloud-track strong { color: var(--rg-ink); font-size: 1.22rem; }
+.cloud-track p { min-height: 76px; margin: 0; color: var(--rg-muted) !important; font-size: 0.88rem; }
+.track-index { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.12em; }
+.track-action { margin-top: auto; color: inherit; font-size: 0.78rem; font-weight: 900; }
+
+[data-md-color-scheme="slate"] .cloud-track.aws { color: #fbbf24 !important; }
+[data-md-color-scheme="slate"] .cloud-track.azure { color: #38bdf8 !important; }
+[data-md-color-scheme="slate"] .cloud-track.gcp { color: #fb7185 !important; }
+
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; text-align: left; }
   .hero-image { justify-self: center; margin: 0 auto; }
   .focus-grid, .route-grid { grid-template-columns: repeat(2, 1fr); }
+  .cloud-track-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 600px) {
@@ -290,6 +394,10 @@ body,
   .availability { right: 0; bottom: 0.5rem; }
   .proof-strip { grid-template-columns: repeat(2, 1fr); }
   .focus-grid, .route-grid { grid-template-columns: 1fr; }
+  .cloud-track-grid { grid-template-columns: 1fr; }
+  .learning-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .learning-stats div { padding: 0.6rem 0.45rem; text-align: center; }
+  .cloud-track { min-height: 200px; }
   .cta-row { flex-direction: column; }
   .cta { width: 100%; }
 }
