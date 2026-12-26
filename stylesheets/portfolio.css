@@ -379,11 +379,66 @@ body,
 [data-md-color-scheme="slate"] .cloud-track.azure { color: #38bdf8 !important; }
 [data-md-color-scheme="slate"] .cloud-track.gcp { color: #fb7185 !important; }
 
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 3.5rem;
+}
+
+.platform-card {
+  position: relative;
+  display: grid;
+  min-height: 220px;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 1.4rem;
+  border: 1px solid var(--rg-line);
+  border-radius: 18px;
+  background: var(--rg-card);
+  color: var(--rg-ink) !important;
+  text-decoration: none !important;
+  box-shadow: 0 12px 40px rgba(17, 36, 50, 0.05);
+  overflow: hidden;
+  transition: 180ms ease;
+}
+
+.platform-card::after {
+  content: "";
+  position: absolute;
+  right: -48px;
+  bottom: -64px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.07;
+}
+
+.platform-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(14, 165, 164, 0.38);
+  box-shadow: 0 18px 44px rgba(17, 36, 50, 0.1);
+}
+
+.platform-card.aws { color: #a85d00 !important; }
+.platform-card.azure { color: #1877b8 !important; }
+.platform-card.gcp { color: #c24f3d !important; }
+.platform-card strong { color: var(--rg-ink); font-size: 1.25rem; }
+.platform-card p { min-height: 80px; margin: 0; color: var(--rg-muted) !important; font-size: 0.88rem; }
+.platform-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.12em; }
+.platform-action { margin-top: auto; color: inherit; font-size: 0.78rem; font-weight: 900; }
+
+[data-md-color-scheme="slate"] .platform-card.aws { color: #fbbf24 !important; }
+[data-md-color-scheme="slate"] .platform-card.azure { color: #38bdf8 !important; }
+[data-md-color-scheme="slate"] .platform-card.gcp { color: #fb7185 !important; }
+
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; text-align: left; }
   .hero-image { justify-self: center; margin: 0 auto; }
   .focus-grid, .route-grid { grid-template-columns: repeat(2, 1fr); }
-  .cloud-track-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cloud-track-grid { grid-template-columns: 1fr; }
+  .platform-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 600px) {
