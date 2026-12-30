@@ -576,25 +576,13 @@ body:has(.reference-hero) .md-grid {
 }
 
 .reference-hero h1 {
-  max-width: 1100px;
-  margin: 0;
-  color: #6f747c;
-  font-family: "Roboto", system-ui, sans-serif;
-  font-size: clamp(3.1rem, 8.2vw, 7.25rem);
-  font-weight: 300;
-  line-height: 0.96;
-  letter-spacing: 0.015em;
-  text-transform: uppercase;
-}
-
-.reference-hero h1 span {
-  display: none;
+  max-width: 850px;
+  font-size: clamp(2.4rem, 4vw, 3rem);
+  letter-spacing: -0.025em;
 }
 
 .reference-hero h1 strong {
-  display: block;
-  color: #70757d;
-  font-weight: 300;
+  font-size: 0.72em;
 }
 
 .reference-actions {
@@ -629,7 +617,7 @@ body:has(.reference-hero) .md-grid {
 }
 
 .reference-next {
-  min-height: 225px;
+  min-height: 220px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -711,4 +699,68 @@ body:has(.reference-hero) .md-grid {
 
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; }
+}
+
+/* Exact reference homepage corrections */
+body:has(.reference-hero) .reference-next ~ * {
+  display: none !important;
+}
+
+.reference-hero h1 {
+  white-space: nowrap;
+  font-size: clamp(3.2rem, 5.8vw, 5.8rem);
+  line-height: 1.05;
+}
+
+.reference-hero h1 strong {
+  font-size: 0.72em;
+  margin-top: 0.18em;
+}
+
+.reference-actions {
+  margin-top: 3.5rem;
+}
+
+.reference-button {
+  min-width: 300px;
+  min-height: 64px;
+}
+
+.reference-next {
+  min-height: 220px;
+}
+
+@media (max-width: 600px) {
+  .reference-hero h1 {
+    white-space: normal;
+    font-size: clamp(2.35rem, 11vw, 4rem);
+  }
+
+  .reference-button {
+    min-width: 0;
+  }
+}
+
+/* Exact landing-page final corrections */
+body:has(.reference-hero) .md-top {
+  display: none !important;
+}
+
+body:has(.reference-hero) .md-header__title,
+body:has(.reference-hero) .md-header__title * {
+  color: #fff !important;
+  opacity: 1 !important;
+}
+
+/* Final exact homepage title corrections */
+.md-header__title,
+.md-header__title .md-ellipsis,
+.md-header__topic,
+.md-header__topic .md-ellipsis {
+  color: #fff !important;
+  opacity: 1 !important;
+}
+
+body:has(.reference-hero) .md-skip {
+  display: none;
 }
