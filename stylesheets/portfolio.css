@@ -433,12 +433,55 @@ body,
 [data-md-color-scheme="slate"] .platform-card.azure { color: #38bdf8 !important; }
 [data-md-color-scheme="slate"] .platform-card.gcp { color: #fb7185 !important; }
 
+.document-banner {
+  margin: 1.25rem 0 2rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--rg-line);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 92% 15%, rgba(245, 158, 11, 0.14), transparent 22%),
+    radial-gradient(circle at 8% 100%, rgba(14, 165, 164, 0.14), transparent 28%),
+    var(--rg-card);
+}
+
+.document-banner h2 { margin: 0.35rem 0 0.75rem; font-size: clamp(2rem, 5vw, 3.25rem); }
+.document-kicker { margin: 0; color: var(--rg-primary-strong) !important; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.12em; }
+
+.document-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 3rem;
+}
+
+.document-card {
+  display: grid;
+  min-height: 230px;
+  align-content: start;
+  gap: 0.55rem;
+  padding: 1.35rem;
+  border: 1px solid var(--rg-line);
+  border-radius: 18px;
+  background: var(--rg-card);
+  box-shadow: 0 12px 40px rgba(17, 36, 50, 0.05);
+  transition: 180ms ease;
+}
+
+.document-card:hover { transform: translateY(-4px); border-color: rgba(14, 165, 164, 0.38); }
+.document-card h3 { margin: 0.25rem 0 0.15rem; font-size: 1.12rem; }
+.document-card p { margin: 0; font-size: 0.88rem; }
+.document-index { color: var(--rg-primary-strong); font-size: 0.68rem; font-weight: 900; letter-spacing: 0.12em; }
+.document-card.restricted { border-style: dashed; }
+.document-card.restricted .document-index { color: var(--rg-accent); }
+.document-link { margin-top: auto; color: var(--rg-primary-strong) !important; font-size: 0.78rem; font-weight: 900; text-decoration: none !important; }
+
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; text-align: left; }
   .hero-image { justify-self: center; margin: 0 auto; }
   .focus-grid, .route-grid { grid-template-columns: repeat(2, 1fr); }
   .cloud-track-grid { grid-template-columns: 1fr; }
   .platform-grid { grid-template-columns: 1fr; }
+  .document-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 600px) {
@@ -455,6 +498,8 @@ body,
   .cloud-track { min-height: 200px; }
   .cta-row { flex-direction: column; }
   .cta { width: 100%; }
+  .document-grid { grid-template-columns: 1fr; }
+  .document-card { min-height: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
