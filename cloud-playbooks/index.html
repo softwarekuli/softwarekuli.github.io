@@ -1070,6 +1070,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Playbook 5: Operate What You Deploy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reliability-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reliability checklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#further-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further reading
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3328,6 +3356,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Playbook 5: Operate What You Deploy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reliability-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reliability checklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#further-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further reading
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3525,6 +3581,26 @@ docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </
 <li>Who owns the service and the runbook?</li>
 </ul>
 <p>Continue with <a href="../DevOps-Tools/Monitoring-Guide/">Monitoring</a>, <a href="../DevOps-Tools/DevSecOps-Guide/">DevSecOps</a>, and <a href="../projects/devops/">DevOps Projects</a>.</p>
+<h3 id="reliability-checklist">Reliability checklist<a class="headerlink" href="#reliability-checklist" title="Permanent link">&para;</a></h3>
+<p>Use this checklist during design review and before a production change. Adapt the controls to the service's risk, architecture, and operating environment.</p>
+<ol>
+<li><strong>Define user-visible indicators.</strong> Measure successful outcomes and important failure modes, such as request success, latency, or completed jobs. Document the event source, exclusions, and measurement window so the indicator can be reproduced.</li>
+<li><strong>Agree on a service-level objective (SLO).</strong> Set a target with service owners and users based on their needs and observed behavior. Treat the target as an explicit reliability goal, not a guarantee or a number copied from another system.</li>
+<li><strong>Use an error budget to guide change risk.</strong> The budget is the allowed unsuccessful portion of eligible events for the SLO window. If burn is high, consider pausing risky releases and prioritizing reliability work; establish this policy with stakeholders rather than applying a universal rule.</li>
+<li><strong>Alert on actionable symptoms.</strong> Page when a user-impacting condition needs prompt human action. Route lower-urgency diagnostic signals to dashboards or tickets, and include a runbook link and clear ownership.</li>
+<li><strong>Release progressively.</strong> Where the platform supports it, send a small, representative share of traffic to a canary, compare agreed health indicators, and define an abort or rollback condition before rollout. A canary reduces risk; it does not replace tests or monitoring.</li>
+<li><strong>Prepare incident response.</strong> Document how to declare an incident, assign an incident lead and communications owner, mitigate or roll back, and record a timeline. Keep recovery instructions accessible during an outage.</li>
+<li><strong>Learn after significant incidents.</strong> Hold a blameless review focused on contributing conditions, customer impact, and specific follow-up actions with owners. Track those actions and check whether they reduced repeat risk.</li>
+<li><strong>Verify operability.</strong> Confirm logs are structured and useful, configuration is separated from code, secrets are not logged, dashboards and alerts have owners, and backup restoration or disaster-recovery steps have been exercised.</li>
+</ol>
+<h3 id="further-reading">Further reading<a class="headerlink" href="#further-reading" title="Permanent link">&para;</a></h3>
+<ul>
+<li><a href="https://sre.google/workbook/implementing-slos/">Google SRE Workbook: Implementing SLOs</a> — practical SLO design and implementation.</li>
+<li><a href="https://sre.google/workbook/alerting-on-slos/">Google SRE Workbook: Alerting on SLOs</a> — alerting tied to service objectives.</li>
+<li><a href="https://sre.google/workbook/canarying-releases/">Google SRE Workbook: Canarying Releases</a> — progressive rollout and evaluation.</li>
+<li><a href="https://sre.google/workbook/incident-response/">Google SRE Workbook: Incident Response</a> and <a href="https://sre.google/workbook/postmortem-culture/">Postmortem Culture</a> — response and learning practices.</li>
+<li><a href="https://12factor.net/">The Twelve-Factor App</a> — portable configuration, build/release/run separation, disposability, and logs as event streams.</li>
+</ul>
 <hr />
 <h2 id="suggested-progression">Suggested Progression<a class="headerlink" href="#suggested-progression" title="Permanent link">&para;</a></h2>
 <ol>
